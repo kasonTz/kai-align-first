@@ -118,17 +118,26 @@ AI 说「我理解了」没有意义 —— 那是一个无法验证的自我报
 ### DeepSeek Harness
 
 ```powershell
-# Windows PowerShell
 git clone https://github.com/kasonTz/kai-align-first.git
+cd kai-align-first
+
+# 方式一：脚本安装（推荐）
+.\scripts\install.ps1
+
+# 方式二：手动复制
 New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.dsh\skills\kai-align-first" | Out-Null
-Copy-Item .\kai-align-first\SKILL.md "$env:USERPROFILE\.dsh\skills\kai-align-first\SKILL.md"
+Copy-Item .\SKILL.md "$env:USERPROFILE\.dsh\skills\kai-align-first\SKILL.md"
 ```
 
-仓库里也带了脚本：
+脚本支持两个参数：
 
 ```powershell
-pwsh -File .\scripts\install.ps1
+.\scripts\install.ps1              # 用户级：所有工作区生效
+.\scripts\install.ps1 -Project     # 项目级：仅当前工作区
+.\scripts\install.ps1 -Force       # 已存在时覆盖
 ```
+
+> 只装了 PowerShell 5.1（没装 PowerShell 7）的机器上，如果 `.ps1` 双击不执行，用 `powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1`。
 
 放好就能用，**不用重启**。技能目录是热加载的。
 
