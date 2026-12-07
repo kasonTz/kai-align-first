@@ -1,0 +1,13 @@
+# 系统与编辑器杂项
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*~
+
+# 安装脚本的临时产物
+*.log
