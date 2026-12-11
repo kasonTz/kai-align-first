@@ -152,6 +152,24 @@ Copy-Item .\SKILL.md "$env:USERPROFILE\.dsh\skills\kai-align-first\SKILL.md"
 
 `SKILL.md` 是纯 Markdown，正文不依赖任何 DSH 专有语法。把它放进对应工具的 skills / rules / prompts 目录，或直接作为 system prompt 的一部分附加，都能生效。
 
+Claude Code、Codex、Cursor 这类读 `SKILL.md` 的 agent，可以用 [skills.sh](https://www.skills.sh/) 的 CLI 一条命令装好：
+
+```powershell
+npx skills add kasonTz/kai-align-first
+```
+
+先看看它会装什么（只列出、不落盘）：
+
+```powershell
+npx skills add kasonTz/kai-align-first --list
+```
+
+装到用户级目录而不是当前项目，加 `-g`：
+
+```powershell
+npx skills add kasonTz/kai-align-first -g
+```
+
 ---
 
 ## 使用
